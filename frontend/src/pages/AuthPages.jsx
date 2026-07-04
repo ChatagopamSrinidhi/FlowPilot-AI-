@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FloatingInput } from '../components/Animations';
 import MagneticButton from '../components/MagneticButton';
 import { useToast } from '../components/Toast';
+const API_URL = import.meta.env.VITE_API_URL;
 
 /* Three.js scene components — same as before */
 function AuthStarField({ count = 2000 }) {
@@ -105,7 +106,9 @@ export default function AuthPages() {
       : { username: email, password }; // FastAPI OAuth2 accepts username fields (can hold email)
 
     try {
-      const endpoint = isRegister ? '/api/auth/register' : '/api/auth/login';
+      const endpoint = isRegister
+  ? `${API_URL}/api/auth/register`
+  : `${API_URL}/api/auth/login`;
       
       // Convert to FormUrlEncoded parameters for standard OAuth2 login endpoint in FastAPI if login
       let body;
@@ -145,7 +148,7 @@ export default function AuthPages() {
         loginData.append('username', email);
         loginData.append('password', password);
         
-        const loginRes = await fetch('/api/auth/login', {
+        const loginRes = await fetch(`${API_URL}/api/auth/login`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: loginData.toString()
